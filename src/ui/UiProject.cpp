@@ -254,7 +254,7 @@ void UiApp::loadSettings() {
     const auto settings = infra::loadSettings(infra::Paths::settingsFile());
 
     scanMaxResults_ = static_cast<int>(
-        std::clamp<std::uint64_t>(settings.scanMaxResults, 1000, 20000000));
+        std::min<std::uint64_t>(settings.scanMaxResults, 2147483647ULL));
     scanFloatEpsilon_ = std::clamp(static_cast<float>(settings.scanFloatEpsilon), 0.0f, 1000.0f);
     scanWritableOnly_ = settings.scanWritableOnly;
     scanExecutableOnly_ = settings.scanExecutableOnly;

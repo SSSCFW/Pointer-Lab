@@ -360,7 +360,7 @@ private:
     bool scanCaseInsensitive_{};
     bool scanWritableOnly_{};
     bool scanExecutableOnly_{};
-    int scanMaxResults_{1000000};
+    int scanMaxResults_{0};
     float scanFloatEpsilon_{0.0001f};
 
     std::array<char, 64> addAddress_{};

@@ -220,7 +220,7 @@ void UiApp::renderScanPanel() {
         engine_scan::ScanOptions options;
         options.writableOnly = scanWritableOnly_;
         options.executableOnly = scanExecutableOnly_;
-        options.maxResults = static_cast<std::size_t>(std::max(1000, scanMaxResults_));
+        options.maxResults = static_cast<std::size_t>(std::max(0, scanMaxResults_));
         options.floatEpsilon = static_cast<double>(scanFloatEpsilon_);
         return options;
     };
@@ -283,11 +283,11 @@ void UiApp::renderScanPanel() {
     ImGui::EndDisabled();
     ImGui::SameLine();
     ImGui::SetNextItemWidth(scaled(130.0f));
-    ImGui::InputInt("Result limit", &scanMaxResults_, 0, 0);
-    scanMaxResults_ = std::clamp(scanMaxResults_, 1000, 20000000);
+    ImGui::InputInt("Result limit (0 = unlimited)", &scanMaxResults_, 0, 0);
+    scanMaxResults_ = std::max(0, scanMaxResults_);
     ImGui::SameLine();
-    helpMarker("Scanning stops once this many results are found. Unknown-initial scans of a large "
-               "process can exceed it easily; narrow with region filters or raise the limit.");
+    helpMarker("Zero scans the entire eligible address space without a result cap. Unknown-initial scans of a large "
+               "process can consume substantial RAM; use region filters or a positive limit if needed.");
     if (type == domain::ValueType::Float || type == domain::ValueType::Double) {
         ImGui::SetNextItemWidth(scaled(130.0f));
         ImGui::InputFloat("Float tolerance", &scanFloatEpsilon_, 0.0f, 0.0f, "%.5f");

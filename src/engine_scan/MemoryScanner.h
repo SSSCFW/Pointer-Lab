@@ -23,7 +23,7 @@ struct ScanProgress {
 };
 
 struct ScanOptions {
-    std::size_t maxResults{1000000};
+    std::size_t maxResults{0}; // Zero means unlimited.
     bool writableOnly{};
     bool executableOnly{};
     // Tolerance for exact float and double matches. Comparing floats by their

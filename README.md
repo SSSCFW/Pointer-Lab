@@ -142,7 +142,7 @@ show.*
 
   Byte patterns support `??` wildcards (`48 8B ?? 24`). Float exact-match uses a
   configurable epsilon, because bit-exact float comparison finds nothing in
-  practice. The result limit is configurable and truncation is reported rather
+  practice. The result limit defaults to zero (unlimited); a positive limit is optional. Large scans can consume substantial RAM. Truncation is reported rather
   than hidden. Results that fall inside a loaded module are shown in green: such
   an address is at the same `module+offset` in every run, which is the
   difference between an address worth writing down and one that is wherever the

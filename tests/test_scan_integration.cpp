@@ -213,6 +213,22 @@ TEST_CASE("The result limit is reported as truncation, not completion", "[scan][
     CHECK(job.progress().status.find("limit") != std::string::npos);
 }
 
+TEST_CASE("Zero result limit allows first and next scans", "[scan][integration]") {
+    AttachedHelper fixture;
+    auto options = testOptions();
+    options.maxResults = 0;
+    engine_scan::ScanJob job(fixture.session, options);
+    job.startFirst(domain::ScanMode::Exact, int32Value(needleValue));
+    REQUIRE(waitForScan(job));
+    auto results = job.results();
+    REQUIRE(contains(results, fixture.helper.address()));
+    CHECK_FALSE(job.progress().truncated);
+    job.startNext(domain::ScanMode::Unchanged, int32Value(0), std::move(results));
+    REQUIRE(waitForScan(job));
+    CHECK(contains(job.results(), fixture.helper.address()));
+    CHECK_FALSE(job.progress().truncated);
+}
+
 TEST_CASE("Cancelling a next scan keeps the previous results", "[scan][integration]") {
     AttachedHelper fixture;
     engine_scan::ScanJob job(fixture.session, testOptions());

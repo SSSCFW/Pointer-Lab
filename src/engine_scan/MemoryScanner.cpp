@@ -356,7 +356,7 @@ void ScanJob::scanFirst(domain::ScanMode mode, domain::ScanValue value) {
             if (!batch.empty()) {
                 std::scoped_lock lock(mutex_);
                 results_.insert(results_.end(), batch.begin(), batch.end());
-                if (results_.size() >= options_.maxResults) {
+                if (options_.maxResults != 0 && results_.size() >= options_.maxResults) {
                     results_.resize(options_.maxResults);
                     truncated_ = true;
                     stopped = true;
@@ -399,7 +399,7 @@ void ScanJob::scanNext(domain::ScanMode mode, domain::ScanValue value, std::vect
     const auto candidates = previous.size();
     const auto total = std::max<std::size_t>(1, candidates);
     std::vector<domain::ScanResult> next;
-    next.reserve(std::min(total, options_.maxResults));
+    next.reserve(std::min(total, options_.maxResults == 0 ? std::size_t{65536} : options_.maxResults));
     const std::size_t valueSize = value.bytes.size();
 
     for (std::size_t i = 0; i < previous.size() && !cancel_; ++i) {
@@ -424,7 +424,7 @@ void ScanJob::scanNext(domain::ScanMode mode, domain::ScanValue value, std::vect
         if (compareValues(mode, value, current.value(), oldBytes, firstBytes, options_.floatEpsilon)) {
             next.push_back({previous[i].address, oldBytes, current.value(), firstBytes});
         }
-        if (next.size() >= options_.maxResults) {
+        if (options_.maxResults != 0 && next.size() >= options_.maxResults) {
             break;
         }
         if (i % 4096 == 0) {

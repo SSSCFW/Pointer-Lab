@@ -17,7 +17,7 @@ namespace ire::infra {
 // did.
 struct Settings {
     // Scan options, mirroring engine_scan::ScanOptions.
-    std::uint64_t scanMaxResults{1000000};
+    std::uint64_t scanMaxResults{0};
     double scanFloatEpsilon{0.0001};
     bool scanWritableOnly{};
     bool scanExecutableOnly{};
